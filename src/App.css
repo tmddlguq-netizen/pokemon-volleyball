@@ -39,3 +39,197 @@ body {
 .animate-pulse {
   animation: pulse 1s ease-in-out infinite;
 }
+
+@keyframes startScreenBg {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.start-screen-bg {
+  background: linear-gradient(
+    135deg,
+    #f97316 0%,
+    #fbbf24 25%,
+    #22c55e 50%,
+    #3b82f6 75%,
+    #ec4899 100%
+  );
+  background-size: 400% 400%;
+  animation: startScreenBg 8s ease infinite;
+}
+
+/* 포켓몬 로고 스타일: 노란 글자 + 파란 테두리 + 3D 입체감 */
+.pokemon-title {
+  color: #ffcb05;
+  -webkit-text-stroke: 5px #2c72b8;
+  paint-order: stroke fill;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  /* 테두리: 진한 파란색 (두껍게) */
+  text-shadow:
+    -3px -3px 0 #1d4e8c,
+    3px -3px 0 #1d4e8c,
+    -3px 3px 0 #1d4e8c,
+    3px 3px 0 #1d4e8c,
+    -2px -2px 0 #1d4e8c,
+    2px -2px 0 #1d4e8c,
+    -2px 2px 0 #1d4e8c,
+    2px 2px 0 #1d4e8c,
+    /* 3D 입체감: 오른쪽·아래쪽 파란 그림자 (포켓몬 로고 느낌) */
+    4px 4px 0 #1a3d6b,
+    6px 6px 0 #152a4d,
+    8px 8px 0 #0f1f3a,
+    10px 10px 4px rgba(0, 0, 0, 0.3);
+  /* 살짝 위로 휘어진 듯한 느낌 */
+  transform: perspective(140px) rotateX(4deg);
+  /* 포켓몬 로고처럼 선명하게 */
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* 제목+서브타이틀 한 덩어리 (같은 톤으로 자연스럽게) */
+.pokemon-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+}
+
+/* POKÉMON VOLLEY: 제목과 같은 포켓몬 스타일, 크기만 작게 */
+.pokemon-subtitle {
+  font-size: clamp(1rem, 3vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #ffcb05;
+  -webkit-text-stroke: 2.5px #2c72b8;
+  paint-order: stroke fill;
+  text-shadow:
+    -2px -2px 0 #1d4e8c,
+    2px -2px 0 #1d4e8c,
+    -2px 2px 0 #1d4e8c,
+    2px 2px 0 #1d4e8c,
+    -1px -1px 0 #1d4e8c,
+    1px -1px 0 #1d4e8c,
+    -1px 1px 0 #1d4e8c,
+    1px 1px 0 #1d4e8c,
+    3px 3px 0 #1a3d6b,
+    4px 4px 0 #152a4d,
+    5px 5px 2px rgba(0, 0, 0, 0.25);
+  transform: perspective(140px) rotateX(4deg);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+@media (min-width: 640px) {
+  .pokemon-subtitle {
+    font-size: clamp(1.25rem, 4vw, 2.25rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .pokemon-subtitle {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    letter-spacing: 0.3em;
+  }
+}
+
+/* 시작하기 버튼: 게임 버튼 스타일 (두꺼운 3D, 크게) - 화면 중앙 배치 */
+.start-button {
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 35%, #16a34a 70%, #15803d 100%);
+  border: 4px solid #166534;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.15),
+    0 6px 0 0 #14532d,
+    0 8px 0 0 rgba(0, 0, 0, 0.2),
+    0 10px 24px rgba(0, 0, 0, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.start-button:hover {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 40%, #15803d 100%);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.2),
+    0 6px 0 0 #14532d,
+    0 8px 0 0 rgba(0, 0, 0, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.start-button:active {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.1),
+    0 2px 0 0 #14532d,
+    0 4px 12px rgba(0, 0, 0, 0.25),
+    inset 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, calc(-50% + 4px));
+}
+
+/* 소리 버튼: 최신 스타일 (글래스모피즘 + 부드러운 그림자) */
+.sound-button {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.sound-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.sound-button:active {
+  transform: scale(0.96);
+}
+
+/* 전체화면 시 경기장이 모니터에 꽉 차도록 */
+.game-canvas-wrapper {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+html:fullscreen .app-container,
+html:-webkit-full-screen .app-container {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  padding: 0.5rem;
+  justify-content: flex-start;
+}
+
+html:fullscreen .game-score-panel,
+html:-webkit-full-screen .game-score-panel {
+  margin-bottom: 0.25rem;
+}
+
+html:fullscreen .game-canvas-wrapper,
+html:-webkit-full-screen .game-canvas-wrapper {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: center;
+  border-radius: 0;
+}
+
+html:fullscreen .game-canvas,
+html:-webkit-full-screen .game-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  border-radius: 0;
+  border: none;
+}
